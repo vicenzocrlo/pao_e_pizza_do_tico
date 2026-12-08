@@ -35,20 +35,36 @@
   max-width: 34ch;
 }
 
+/* selos: "Entrega grátis" (verde) e "Pix ou dinheiro" (bordô), como carimbos tortos.
+   Lado a lado quando cabem; em celular estreito, um embaixo do outro. */
+.hero__selos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--esp-2) var(--esp-3);
+}
+
 .hero__selo {
   display: inline-flex;
   align-items: center;
-  gap: var(--esp-2);
-  padding: var(--esp-1) var(--esp-4);
+  gap: 6px;
+  padding: var(--esp-1) var(--esp-3);
   border: 1.5px dashed var(--cor-preco);
   border-radius: var(--raio-pilula);
   color: var(--cor-preco);
   font-weight: var(--peso-negrito);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-size: var(--texto-sm);
+  letter-spacing: 0.02em;
+  font-size: var(--texto-xs);
+  white-space: nowrap;
   transform: rotate(-2deg);
   background: var(--cor-cartao);
+}
+
+.hero__selo--pagamento {
+  border-color: var(--cor-titulo);
+  color: var(--cor-titulo);
+  transform: rotate(1.5deg);
 }
 
 .hero__acoes {

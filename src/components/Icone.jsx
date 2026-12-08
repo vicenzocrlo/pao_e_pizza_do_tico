@@ -64,6 +64,13 @@ const caminhos = {
   ),
   seta: <path d="M5 12h14M13 6l6 6-6 6" />,
   baixar: <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />,
+  dinheiro: (
+    <>
+      <rect x="2.5" y="6.5" width="19" height="11" rx="1.5" />
+      <circle cx="12" cy="12" r="2.6" />
+      <path d="M6 9.5v5M18 9.5v5" />
+    </>
+  ),
   metade: (
     <>
       <circle cx="12" cy="12" r="8.5" />

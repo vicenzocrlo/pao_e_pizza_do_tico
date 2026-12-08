@@ -66,6 +66,8 @@ const config = {
     aviso: 'Pagamento somente por PIX ou DINHEIRO. Não aceitamos cartão.',
     // Linha que vai na mensagem do WhatsApp.
     mensagem: 'Pix ou dinheiro',
+    // Selo da Home, ao lado de "Entrega grátis".
+    selo: 'Pix ou dinheiro',
     pix: {
       tipo: 'CPF', // aparece como "Chave Pix (CPF)"
       chave: '08480617802', // só números: é o que vai para a área de transferência ao copiar

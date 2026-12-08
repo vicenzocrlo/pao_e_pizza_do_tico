@@ -30,10 +30,16 @@ export default function Home() {
           <p className="hero__lema">
             Pães de fermentação natural, focaccias, tortanos e pizzas tipo napolitana — feitos em casa, sem pressa.
           </p>
-          <p className="hero__selo">
-            <Icone nome="entrega" tamanho={22} />
-            {config.entrega.texto}
-          </p>
+          <ul className="hero__selos">
+            <li className="hero__selo">
+              <Icone nome="entrega" tamanho={18} />
+              {config.entrega.texto}
+            </li>
+            <li className="hero__selo hero__selo--pagamento">
+              <Icone nome="dinheiro" tamanho={18} />
+              {config.pagamento.selo}
+            </li>
+          </ul>
           <div className="hero__acoes">
             <a className="hero__cta" href="#cardapio">
               Ver o cardápio
