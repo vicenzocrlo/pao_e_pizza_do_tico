@@ -1,3 +1,5 @@
+import CategoryPage from '../components/CategoryPage.jsx'
+
 export default function Paes() {
-  return <div className="container"><h1 className="titulo-cardapio">Paes</h1></div>
+  return <CategoryPage slug="paes" />
 }

@@ -1,3 +1,5 @@
+import CategoryPage from '../components/CategoryPage.jsx'
+
 export default function Tortanos() {
-  return <div className="container"><h1 className="titulo-cardapio">Tortanos</h1></div>
+  return <CategoryPage slug="tortanos" />
 }

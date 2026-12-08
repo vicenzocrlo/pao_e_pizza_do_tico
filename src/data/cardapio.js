@@ -179,7 +179,7 @@ export const categorias = [
     titulo: 'Tortanos',
     subtitulo: 'roscas recheadas',
     unidade: 'kg',
-    intro: 'Roscas recheadas feitas com massa de fermentação natural.',
+    intro: null, // o aviso da página já apresenta os tortanos
     chamada: 'Roscas recheadas de massa natural.',
     seo: {
       titulo: 'Tortanos — roscas recheadas',

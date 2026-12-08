@@ -11,7 +11,7 @@ export default function CategoryHeader({ categoria }) {
         {categoria.titulo}
         {categoria.subtitulo && <span className="cabecalho-categoria__subtitulo">{categoria.subtitulo}</span>}
       </h1>
-      <p className="cabecalho-categoria__intro">{categoria.intro}</p>
+      {categoria.intro && <p className="cabecalho-categoria__intro">{categoria.intro}</p>}
 
       {aviso && (
         <p className="cabecalho-categoria__aviso">
