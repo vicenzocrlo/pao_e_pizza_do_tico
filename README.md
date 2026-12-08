@@ -15,7 +15,8 @@ npm run dev      # abre em http://localhost:5173
 Para conferir a versão final antes de publicar:
 
 ```bash
-npm run build    # gera a pasta dist/
+npm test         # testes da sacola e da mensagem do WhatsApp (node --test, sem dependência)
+npm run build    # gera a pasta dist/ (inclui uma página por categoria e o 404.html)
 npm run preview  # serve a dist/ em http://localhost:4173
 ```
 
@@ -74,7 +75,10 @@ O logo atual (`public/images/marca/logo-provisorio.png`) é provisório e está 
    O valor padrão está no arquivo `.env`.
 4. Faça o deploy. A cada `git push`, a Vercel publica de novo sozinha.
 
-O `vercel.json` manda todas as rotas para o `index.html`. É ele que faz `/pizzas` funcionar quando a página é recarregada.
+O build gera um `index.html` para cada categoria (`dist/pizzas/index.html` etc.), com título, descrição e foto
+próprios, que é o que o WhatsApp mostra na prévia do link. O script que faz isso é `scripts/meta-por-pagina.js` e lê
+tudo do `cardapio.js`. Endereços que não existem recebem o `404.html`. O `vercel.json` traz os headers de segurança e
+o `trailingSlash: false` (`/paes/` redireciona para `/paes`).
 
 > O WhatsApp guarda a prévia de um link por um tempo. Se a foto não aparecer logo depois de publicar, teste com o link
 > seguido de `?v=2`.
