@@ -44,9 +44,25 @@ const config = {
     focaccias: 'Feitas por encomenda. Nossas focaccias fermentam por 36 horas. Combine o prazo pelo WhatsApp.',
   },
 
-  // Nota mostrada nas categorias vendidas por kg.
+  // Itens vendidos por kg: o cliente escolhe quantas unidades quer; o valor sai na pesagem.
   notaPeso:
-    'Preços por quilo. O valor final depende do peso de cada peça, conferido na pesagem — no site o total é uma estimativa.',
+    'Preço por quilo. Escolha quantas unidades quiser: o valor final sai na pesagem e a gente te informa pelo WhatsApp.',
+  // Como os itens por kg aparecem na sacola e no resumo, no lugar do subtotal.
+  valorNaPesagem: 'na pesagem',
+
+  pagamento: {
+    // Destaque no "Resumo do pedido", dentro da sacola.
+    aviso: 'Pagamento somente por PIX ou DINHEIRO. Não aceitamos cartão.',
+    // Linha que vai na mensagem do WhatsApp.
+    mensagem: 'Pix ou dinheiro',
+    pix: {
+      chave: '08480617802',
+      // TODO: se quiser, informe o nome de quem recebe (aparece abaixo da chave). Vazio = não mostra.
+      recebedor: '',
+    },
+    // Itens por kg só têm valor depois da pesagem: o cliente paga quando o pedido for confirmado.
+    quando: 'Pague depois que confirmarmos o pedido e o valor final pelo WhatsApp.',
+  },
 }
 
 export default config

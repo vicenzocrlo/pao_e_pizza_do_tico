@@ -8,7 +8,7 @@ import './CartBar.css'
 export default function CartBar() {
   const { linhas, totalItens, aberta, abrir } = useCart()
   if (!linhas.length || aberta) return null
-  const { total, temItensPorKg } = calcularTotais(linhas)
+  const { totalPizzas, temPizzas, temItensPorKg } = calcularTotais(linhas)
   return (
     <button type="button" className="barra-sacola" onClick={abrir}>
       <span className="barra-sacola__icone">
@@ -16,10 +16,8 @@ export default function CartBar() {
         <span className="barra-sacola__contador">{totalItens}</span>
       </span>
       <span className="barra-sacola__texto">Ver sacola</span>
-      <span className="barra-sacola__total">
-        {temItensPorKg ? '~' : ''}
-        {formatCurrency(total)}
-      </span>
+      {/* valor só quando ele é o total do pedido (itens por kg saem na pesagem) */}
+      {temPizzas && !temItensPorKg && <span className="barra-sacola__total">{formatCurrency(totalPizzas)}</span>}
     </button>
   )
 }

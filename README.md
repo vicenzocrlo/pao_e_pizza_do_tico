@@ -36,7 +36,14 @@ npm run preview  # serve a dist/ em http://localhost:4173
 O `id` de um item que já está no ar não deve mudar. Os clientes que já colocaram esse item na sacola o perderiam.
 
 Contato, endereço, Instagram e os avisos do topo de cada página ("Pizzas às sextas e sábados…") ficam em
-**`src/data/config.js`**.
+**`src/data/config.js`**. Também ficam lá o aviso de pagamento, a chave Pix (`pagamento.pix.chave`) e o nome de quem
+recebe (`pagamento.pix.recebedor`, que fica oculto enquanto estiver vazio).
+
+### Itens por kg
+
+Pães, focaccias e tortanos aparecem com o preço por kg, mas o cliente escolhe **quantas unidades** quer, como nas pizzas.
+Esses itens não têm subtotal no site: na sacola, no "Resumo do pedido" e na mensagem aparecem como "na pesagem".
+Só as pizzas somam um total fechado.
 
 ## Trocar fotos
 

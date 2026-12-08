@@ -1,0 +1,167 @@
+/* Cartão no estilo do cardápio: creme claro, moldura dupla dourada, linhas pontilhadas */
+.resumo {
+  margin-top: var(--esp-5);
+  padding: var(--esp-4) var(--esp-4) var(--esp-4);
+  background: var(--cor-cartao);
+  border: 1.5px solid var(--cor-moldura);
+  border-radius: var(--raio-md);
+  /* segunda linha da moldura, por dentro */
+  box-shadow:
+    inset 0 0 0 4px var(--cor-cartao),
+    inset 0 0 0 5px var(--cor-moldura);
+}
+
+.resumo__titulo {
+  font-size: var(--texto-md);
+  text-align: center;
+  padding-bottom: var(--esp-2);
+  margin-bottom: var(--esp-1);
+  border-bottom: 1px solid var(--cor-moldura);
+}
+
+.resumo__grupo {
+  margin-top: var(--esp-3);
+  font-weight: var(--peso-negrito);
+  font-size: var(--texto-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cor-moldura-texto);
+}
+
+.resumo__lista {
+  margin: 0;
+}
+
+/* nome ········· valor */
+.resumo__linha {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--esp-2);
+  padding: 3px 0;
+  font-size: var(--texto-sm);
+}
+
+/* o dt ocupa o espaço livre; o pontilhado é o ::after dele */
+.resumo__linha dt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--esp-2);
+  color: var(--cor-texto);
+}
+
+.resumo__linha dt::after {
+  content: '';
+  flex: 1 0 1rem;
+  border-bottom: 2px dotted var(--cor-moldura);
+  margin-bottom: 0.35em;
+}
+
+.resumo__linha dd {
+  flex: none;
+  margin: 0;
+  white-space: nowrap;
+  font-weight: var(--peso-negrito);
+  color: var(--cor-preco);
+  font-variant-numeric: tabular-nums;
+}
+
+.resumo__totais {
+  margin-top: var(--esp-3);
+  padding-top: var(--esp-2);
+  border-top: 1px solid var(--cor-moldura);
+}
+
+.resumo__linha--destaque {
+  font-size: var(--texto-md);
+}
+
+.resumo__linha--destaque dt {
+  font-weight: var(--peso-negrito);
+  text-transform: uppercase;
+  color: var(--cor-titulo);
+}
+
+.resumo__nota {
+  margin-top: var(--esp-1);
+  font-size: var(--texto-xs);
+  color: var(--cor-texto-suave);
+}
+
+/* ---------- Pagamento ---------- */
+.resumo__pagamento {
+  margin-top: var(--esp-4);
+  padding: var(--esp-3);
+  border: 1.5px dashed var(--cor-titulo);
+  border-radius: var(--raio-sm);
+  background: var(--cor-fundo);
+  text-align: center;
+}
+
+.resumo__aviso {
+  font-weight: var(--peso-extra);
+  font-size: var(--texto-sm);
+  text-transform: uppercase;
+  line-height: 1.35;
+  color: var(--cor-titulo);
+  text-wrap: balance;
+}
+
+.resumo__pix {
+  margin-top: var(--esp-3);
+}
+
+.resumo__pix-rotulo {
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-negrito);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cor-moldura-texto);
+}
+
+.resumo__pix-linha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin-top: 2px;
+}
+
+.resumo__pix-chave {
+  font-family: var(--fonte);
+  font-weight: var(--peso-negrito);
+  font-size: var(--texto-lg);
+  letter-spacing: 0.04em;
+  color: var(--cor-titulo);
+  user-select: all;
+}
+
+.resumo__copiar {
+  min-height: 36px;
+  min-width: 84px;
+  padding: 0 var(--esp-3);
+  border: 1.5px solid var(--cor-preco);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-cartao);
+  color: var(--cor-preco);
+  font-weight: var(--peso-negrito);
+  font-size: var(--texto-sm);
+}
+
+.resumo__copiar:hover {
+  background: var(--cor-preco);
+  color: var(--cor-sobre-verde);
+}
+
+.resumo__pix-recebedor {
+  font-size: var(--texto-sm);
+  color: var(--cor-texto);
+}
+
+.resumo__quando {
+  margin-top: var(--esp-2);
+  font-size: var(--texto-xs);
+  color: var(--cor-texto-suave);
+}

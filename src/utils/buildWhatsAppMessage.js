@@ -1,51 +1,64 @@
 import config from '../data/config.js'
-import { formatCurrency, formatQuantidade } from './formatCurrency.js'
+import { formatCurrency, formatPrecoKg, formatQuantidade } from './formatCurrency.js'
 
-export const subtotal = (item) => item.preco * item.quantidade
+/** Subtotal só existe para itens com preço fechado (pizzas). Itens por kg: null, o valor sai na pesagem. */
+export const subtotal = (item) => (item.unidade === 'kg' ? null : item.preco * item.quantidade)
 
 export function calcularTotais(itens) {
-  const total = itens.reduce((soma, item) => soma + subtotal(item), 0)
-  const temItensPorKg = itens.some((item) => item.unidade === 'kg')
-  return { total, temItensPorKg }
+  const pizzas = itens.filter((i) => i.unidade !== 'kg')
+  return {
+    totalPizzas: pizzas.reduce((soma, i) => soma + subtotal(i), 0),
+    temPizzas: pizzas.length > 0,
+    temItensPorKg: itens.some((i) => i.unidade === 'kg'),
+  }
 }
 
 /**
- * Monta o texto do pedido no formato combinado com o Tico.
+ * Mensagem que chega para o Tico no WhatsApp. Ordem pensada para quem recebe:
+ * dados do cliente → itens → totais → pagamento.
  * Linhas de nome/endereço/observações só entram se preenchidas.
  */
 export function buildWhatsAppMessage(itens, cliente = {}) {
   const pizzas = itens.filter((i) => i.unidade !== 'kg')
   const porKg = itens.filter((i) => i.unidade === 'kg')
-  const { total, temItensPorKg } = calcularTotais(itens)
+  const { totalPizzas, temPizzas, temItensPorKg } = calcularTotais(itens)
 
   const linhas = ['Olá! Gostaria de fazer um pedido:']
 
+  const dados = [
+    ['Nome', cliente.nome],
+    ['Endereço de entrega', cliente.endereco],
+    ['Observações', cliente.observacoes],
+  ].filter(([, valor]) => valor?.trim())
+  if (dados.length) {
+    linhas.push('')
+    dados.forEach(([rotulo, valor]) => linhas.push(`${rotulo}: ${valor.trim()}`))
+  }
+
   if (pizzas.length) {
-    linhas.push('', '🍕 Pizzas')
+    linhas.push('', 'Pizzas')
     pizzas.forEach((i) => {
-      linhas.push(`- ${formatQuantidade(i.quantidade, i.unidade)} ${i.rotulo} — ${formatCurrency(subtotal(i))}`)
+      linhas.push(`* ${formatQuantidade(i.quantidade)} ${i.rotulo} — ${formatCurrency(subtotal(i))}`)
     })
   }
 
   if (porKg.length) {
-    linhas.push('', '🥖 Encomenda — Pães, tortanos e focaccias (peso aproximado)')
+    linhas.push('', 'Encomenda — Pães, tortanos e focaccias')
     porKg.forEach((i) => {
-      linhas.push(`- ${formatQuantidade(i.quantidade, i.unidade)} ${i.rotulo} — ~${formatCurrency(subtotal(i))}`)
+      linhas.push(`* ${formatQuantidade(i.quantidade)} ${i.rotulo} — ${formatPrecoKg(i.preco)}`)
     })
   }
 
   linhas.push('')
-  linhas.push(temItensPorKg ? `Total estimado: ~${formatCurrency(total)}` : `Total: ${formatCurrency(total)}`)
-  if (config.entrega.temEntrega) linhas.push(`Entrega: ${config.entrega.textoSacola}`)
-  if (temItensPorKg) linhas.push('(valor final dos itens por kg conforme a pesagem)')
-
-  const nome = cliente.nome?.trim()
-  const endereco = cliente.endereco?.trim()
-  const observacoes = cliente.observacoes?.trim()
-  if (nome || endereco || observacoes) linhas.push('')
-  if (nome) linhas.push(`Nome: ${nome}`)
-  if (endereco) linhas.push(`Endereço de entrega: ${endereco}`)
-  if (observacoes) linhas.push(`Observações: ${observacoes}`)
+  if (temPizzas && temItensPorKg) {
+    linhas.push(`Total das pizzas: ${formatCurrency(totalPizzas)}`)
+    linhas.push(`Encomenda: valor ${config.valorNaPesagem}`)
+  } else if (temPizzas) {
+    linhas.push(`Total: ${formatCurrency(totalPizzas)}`)
+  } else {
+    linhas.push(`Total: valor ${config.valorNaPesagem}`)
+  }
+  linhas.push(`Pagamento: ${config.pagamento.mensagem}`)
 
   return linhas.join('\n')
 }

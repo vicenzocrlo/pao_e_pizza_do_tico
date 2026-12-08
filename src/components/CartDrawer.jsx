@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom'
 import config from '../data/config.js'
 import { categoriaPorSlug, ordemNavegacao } from '../data/cardapio.js'
 import { useCart } from '../context/CartContext.jsx'
-import { buildWhatsAppLink, calcularTotais, subtotal } from '../utils/buildWhatsAppMessage.js'
-import { formatCurrency, formatPreco } from '../utils/formatCurrency.js'
+import { buildWhatsAppLink, subtotal } from '../utils/buildWhatsAppMessage.js'
+import { formatCurrency, formatPreco, formatPrecoKg } from '../utils/formatCurrency.js'
 import Icone from './Icone.jsx'
 import QuantityStepper from './QuantityStepper.jsx'
+import ResumoPedido from './ResumoPedido.jsx'
 import './CartDrawer.css'
 
 const SELETOR_FOCAVEIS = 'a[href], button:not([disabled]), input, textarea, [tabindex]:not([tabindex="-1"])'
@@ -31,20 +32,15 @@ function Linha({ linha }) {
         <QuantityStepper
           compacto
           quantidade={linha.quantidade}
-          unidade={linha.unidade}
           rotulo={linha.rotulo}
           onMais={() => aumentar(linha.chave)}
           onMenos={() => diminuir(linha.chave)}
         />
         <span className="sacola__linha-preco">
           <span className="sacola__linha-unitario">
-            {formatPreco(linha.preco)}
-            {porKg ? '/kg' : ' cada'}
+            {porKg ? formatPrecoKg(linha.preco) : `${formatPreco(linha.preco)} cada`}
           </span>
-          <strong>
-            {porKg ? '~' : ''}
-            {formatCurrency(subtotal(linha))}
-          </strong>
+          <strong>{porKg ? config.valorNaPesagem : formatCurrency(subtotal(linha))}</strong>
         </span>
       </div>
     </li>
@@ -59,7 +55,6 @@ export default function CartDrawer() {
 
   const pizzas = linhas.filter((l) => l.unidade !== 'kg')
   const encomendas = linhas.filter((l) => l.unidade === 'kg')
-  const { total, temItensPorKg } = calcularTotais(linhas)
   const vazia = linhas.length === 0
 
   // Abrir: guarda quem abriu, trava a rolagem do fundo e foca o botão de fechar.
@@ -161,7 +156,7 @@ export default function CartDrawer() {
                   <h3 id="sacola-encomendas" className="sacola__grupo">
                     Encomenda — pães, tortanos e focaccias
                   </h3>
-                  <p className="sacola__nota">Peso aproximado. O valor final é conferido na pesagem.</p>
+                  <p className="sacola__nota">Preço por kg: o valor final sai na pesagem.</p>
                   <ul>
                     {encomendas.map((l) => (
                       <Linha key={l.chave} linha={l} />
@@ -207,22 +202,11 @@ export default function CartDrawer() {
                   />
                 </label>
               </fieldset>
+
+              <ResumoPedido linhas={linhas} />
             </div>
 
             <footer className="sacola__rodape">
-              <dl className="sacola__resumo">
-                <div>
-                  <dt>Entrega</dt>
-                  <dd className="sacola__gratis">{config.entrega.textoSacola}</dd>
-                </div>
-                <div className="sacola__total">
-                  <dt>{temItensPorKg ? 'Total estimado' : 'Total'}</dt>
-                  <dd>
-                    {temItensPorKg ? '~' : ''}
-                    {formatCurrency(total)}
-                  </dd>
-                </div>
-              </dl>
               <a
                 className="sacola__enviar"
                 href={buildWhatsAppLink(linhas, cliente)}

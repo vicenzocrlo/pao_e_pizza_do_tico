@@ -233,43 +233,6 @@
   background: var(--cor-fundo);
 }
 
-.sacola__resumo {
-  margin: 0 0 var(--esp-3);
-  display: grid;
-  gap: 2px;
-}
-
-.sacola__resumo > div {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
-
-.sacola__resumo dd {
-  margin: 0;
-  font-weight: var(--peso-negrito);
-}
-
-.sacola__gratis {
-  color: var(--cor-preco);
-  text-transform: uppercase;
-  font-size: var(--texto-sm);
-  letter-spacing: 0.04em;
-}
-
-.sacola__total {
-  font-size: var(--texto-lg);
-  color: var(--cor-titulo);
-}
-
-.sacola__total dt {
-  font-weight: var(--peso-negrito);
-}
-
-.sacola__total dd {
-  color: var(--cor-preco);
-}
-
 .sacola__enviar {
   display: flex;
   align-items: center;
