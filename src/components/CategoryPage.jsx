@@ -4,6 +4,7 @@ import Frame from './Frame.jsx'
 import PhotoStrip from './PhotoStrip.jsx'
 import CategoryHeader from './CategoryHeader.jsx'
 import MenuSection from './MenuSection.jsx'
+import MeioAMeio from './MeioAMeio.jsx'
 import './CategoryPage.css'
 
 /** Página de categoria inteira, montada a partir do cardapio.js. */
@@ -19,6 +20,7 @@ export default function CategoryPage({ slug }) {
         {categoria.secoes.map((secao) => (
           <MenuSection key={secao.id} secao={secao} unidade={categoria.unidade} />
         ))}
+        {categoria.meioAMeio && <MeioAMeio categoria={categoria} />}
       </Frame>
     </div>
   )

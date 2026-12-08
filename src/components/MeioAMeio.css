@@ -1,0 +1,125 @@
+/* Cartão do meio a meio: creme claro com moldura dupla, no estilo do resumo do pedido */
+.meia {
+  margin-top: var(--esp-6);
+  padding: var(--esp-5) var(--esp-4);
+  background: var(--cor-cartao);
+  border: 1.5px solid var(--cor-moldura);
+  border-radius: var(--raio-md);
+  box-shadow:
+    inset 0 0 0 4px var(--cor-cartao),
+    inset 0 0 0 5px var(--cor-moldura);
+}
+
+.meia__titulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  font-size: var(--texto-xl);
+}
+
+.meia__regra {
+  margin-top: var(--esp-1);
+  text-align: center;
+  font-weight: var(--peso-medio);
+}
+
+.meia__campos {
+  display: grid;
+  gap: var(--esp-3);
+  margin-top: var(--esp-4);
+}
+
+.meia__campo {
+  display: grid;
+  gap: var(--esp-1);
+  font-weight: var(--peso-negrito);
+  font-size: var(--texto-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cor-moldura-texto);
+}
+
+.meia__campo select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 var(--esp-3);
+  border: 1.5px solid var(--cor-moldura);
+  border-radius: var(--raio-sm);
+  background: var(--cor-fundo);
+  color: var(--cor-titulo);
+  font-family: var(--fonte);
+  font-size: var(--texto-base); /* 16px evita o zoom automático no iPhone */
+  font-weight: var(--peso-medio);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.meia__rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  margin-top: var(--esp-4);
+  padding-top: var(--esp-3);
+  border-top: 2px dotted var(--cor-moldura);
+}
+
+.meia__valor {
+  color: var(--cor-texto);
+}
+
+.meia__valor strong {
+  color: var(--cor-preco);
+  font-size: var(--texto-lg);
+}
+
+.meia__explica {
+  font-size: var(--texto-sm);
+  color: var(--cor-texto-suave);
+}
+
+.meia__adicionar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 var(--esp-5) 0 var(--esp-4);
+  border: 1.5px solid var(--cor-preco);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-preco);
+  color: var(--cor-sobre-verde);
+  font-weight: var(--peso-negrito);
+  font-size: var(--texto-sm);
+  transition: background-color var(--transicao);
+}
+
+.meia__adicionar:hover:not(:disabled) {
+  background: var(--cor-whatsapp-escuro);
+}
+
+.meia__adicionar:disabled {
+  background: transparent;
+  color: var(--cor-texto-suave);
+  border-color: var(--cor-texto-suave);
+  cursor: not-allowed;
+}
+
+.meia__status {
+  min-height: 1.4em;
+  margin-top: var(--esp-2);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-negrito);
+  color: var(--cor-preco);
+}
+
+@media (min-width: 640px) {
+  .meia {
+    padding: var(--esp-5) var(--esp-6);
+  }
+
+  .meia__campos {
+    grid-template-columns: 1fr 1fr;
+  }
+}

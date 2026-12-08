@@ -63,6 +63,13 @@ const caminhos = {
     </>
   ),
   seta: <path d="M5 12h14M13 6l6 6-6 6" />,
+  baixar: <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />,
+  metade: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 3.5v17" />
+    </>
+  ),
 }
 
 export default function Icone({ nome, tamanho = 24, className }) {

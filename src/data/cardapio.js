@@ -14,6 +14,9 @@
  *   nomeCurto  (opcional) como o item aparece na mensagem do WhatsApp, quando o nome é longo
  *   variacoes  (opcional) escolhas do cliente, ex.: ['preta', 'verde']. Vira um botão para cada.
  *
+ * Campo da categoria:
+ *   meioAMeio  true = o cliente pode montar um item com dois sabores da categoria; o valor é o do mais caro.
+ *
  * Campos de cada seção:
  *   formatos   (opcional) ex.: ['Filão', 'Redondo'] — o cliente escolhe o formato de cada item
  *   prefixo    (opcional) texto antes do nome na mensagem do WhatsApp, ex.: 'Focaccia'
@@ -61,6 +64,7 @@ export const categorias = [
     titulo: 'Pizzas clássicas',
     subtitulo: 'tipo napolitana',
     unidade: 'un', // vendida por unidade
+    meioAMeio: true, // aceita pizza com dois sabores (valor = metade mais cara)
     intro:
       'Pizzas artesanais feitas com farinhas italianas, azeite e longa fermentação — massa leve, saborosa e de fácil digestão. Finalizadas com molho de tomate italiano e ingredientes selecionados. Cada pizza tem 30 cm e rende 8 fatias.',
     chamada: 'Clássicas tipo napolitana, 30 cm, 8 fatias.',

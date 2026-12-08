@@ -19,6 +19,23 @@ categorias.forEach((categoria) =>
   ),
 )
 
+// ---------- Meio a meio ----------
+// Linha especial: id fixo + `metades` com os ids dos dois sabores. Valor = metade mais cara.
+export const ID_MEIO_A_MEIO = 'meio-a-meio'
+
+// Sabores que podem virar metade, na ordem do cardápio (a ordem define como o par é guardado).
+const metadesPossiveis = new Map()
+categorias
+  .filter((c) => c.meioAMeio)
+  .forEach((categoria) =>
+    categoria.secoes.forEach((secao) =>
+      secao.itens.forEach((item) => metadesPossiveis.set(item.id, { item, categoria, ordem: metadesPossiveis.size })),
+    ),
+  )
+
+/** Sabores disponíveis para meio a meio (para montar os seletores). */
+export const saboresMeioAMeio = () => [...metadesPossiveis.values()].map(({ item }) => item)
+
 /** Nome do item na sacola e na mensagem, ex.: "Filão Branco", "Focaccia Azeitonas verdes". */
 export function montarRotulo(secao, item, formato, variacao) {
   const nome = item.nomeCurto ?? item.nome
@@ -53,6 +70,29 @@ export function criarLinha(id, formato = null, variacao = null, quantidade = 1) 
   }
 }
 
+/**
+ * Linha de pizza meio a meio. Devolve null se não forem exatamente dois sabores diferentes,
+ * ambos de uma categoria com `meioAMeio`. A ordem dos sabores não importa: "Atum + Margherita"
+ * e "Margherita + Atum" viram a mesma linha.
+ */
+export function criarLinhaMeia(metades, quantidade = 1) {
+  if (!Array.isArray(metades) || metades.length !== 2) return null
+  const [a, b] = metades.map((id) => metadesPossiveis.get(id))
+  if (!a || !b || a === b || a.categoria !== b.categoria) return null
+  const [m1, m2] = a.ordem < b.ordem ? [a, b] : [b, a]
+  return {
+    chave: [ID_MEIO_A_MEIO, m1.item.id, m2.item.id].join('|'),
+    id: ID_MEIO_A_MEIO,
+    metades: [m1.item.id, m2.item.id],
+    formato: null,
+    variacao: null,
+    rotulo: `Meio a meio: ${m1.item.nome} / ${m2.item.nome}`,
+    preco: Math.max(m1.item.preco, m2.item.preco),
+    unidade: m1.categoria.unidade,
+    quantidade,
+  }
+}
+
 /** Reconstrói o estado a partir do texto salvo. Nunca lança erro: o que não for válido é descartado. */
 export function carregarDe(texto) {
   let salvo
@@ -68,7 +108,10 @@ export function carregarDe(texto) {
     if (!l || typeof l !== 'object') continue
     const quantidade = normalizarQuantidade(l.quantidade)
     if (quantidade === null) continue
-    const linha = criarLinha(l.id, l.formato ?? null, l.variacao ?? null, quantidade)
+    const linha =
+      l.id === ID_MEIO_A_MEIO
+        ? criarLinhaMeia(l.metades, quantidade)
+        : criarLinha(l.id, l.formato ?? null, l.variacao ?? null, quantidade)
     if (!linha) continue
     const existente = porChave.get(linha.chave)
     if (existente) existente.quantidade = Math.min(existente.quantidade + quantidade, QTD_MAX)
@@ -84,7 +127,9 @@ export function carregarDe(texto) {
 
 /** O que vai para o localStorage: só o necessário, preço e nome vêm sempre do cardapio.js. */
 export function serializar(estado) {
-  const linhas = estado.linhas.map(({ id, formato, variacao, quantidade }) => ({ id, formato, variacao, quantidade }))
+  const linhas = estado.linhas.map(({ id, metades, formato, variacao, quantidade }) =>
+    metades ? { id, metades, quantidade } : { id, formato, variacao, quantidade },
+  )
   return JSON.stringify({ linhas, cliente: estado.cliente })
 }
 
@@ -95,6 +140,12 @@ export function reducer(estado, acao) {
       if (estado.linhas.some((l) => l.chave === chave)) return reducer(estado, { tipo: 'aumentar', chave })
       const nova = criarLinha(acao.id, acao.formato ?? null, acao.variacao ?? null, 1)
       return nova ? { ...estado, linhas: [...estado.linhas, nova] } : estado
+    }
+    case 'adicionarMeia': {
+      const nova = criarLinhaMeia(acao.metades, 1)
+      if (!nova) return estado
+      if (estado.linhas.some((l) => l.chave === nova.chave)) return reducer(estado, { tipo: 'aumentar', chave: nova.chave })
+      return { ...estado, linhas: [...estado.linhas, nova] }
     }
     case 'aumentar':
       return {

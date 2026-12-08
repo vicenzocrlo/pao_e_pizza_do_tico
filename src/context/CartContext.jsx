@@ -40,6 +40,7 @@ export function CartProvider({ children }) {
       totalItens: estado.linhas.reduce((n, l) => n + l.quantidade, 0),
       quantidadeDe,
       adicionar: (id, formato, variacao) => dispatch({ tipo: 'adicionar', id, formato, variacao }),
+      adicionarMeia: (metades) => dispatch({ tipo: 'adicionarMeia', metades }),
       aumentar: (chave) => dispatch({ tipo: 'aumentar', chave }),
       diminuir: (chave) => dispatch({ tipo: 'diminuir', chave }),
       remover: (chave) => dispatch({ tipo: 'remover', chave }),

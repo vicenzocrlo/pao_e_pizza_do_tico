@@ -21,6 +21,12 @@ export default function CategoryHeader({ categoria }) {
 
       {categoria.unidade === 'kg' && <p className="cabecalho-categoria__nota">{config.notaPeso}</p>}
 
+      {categoria.meioAMeio && (
+        <a className="cabecalho-categoria__meia" href="#meio-a-meio">
+          {config.meioAMeio.chamada}: <strong>monte a sua</strong> →
+        </a>
+      )}
+
       <WhatsAppButton />
     </header>
   )

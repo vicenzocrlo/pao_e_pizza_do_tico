@@ -48,6 +48,13 @@ const config = {
     focaccias: 'Feitas por encomenda. Nossas focaccias fermentam por 36 horas. Combine o prazo pelo WhatsApp.',
   },
 
+  // Pizza meio a meio (só nas categorias com `meioAMeio: true` no cardapio.js).
+  meioAMeio: {
+    titulo: 'Meio a meio',
+    regra: 'Escolha dois sabores. O valor é o da metade mais cara.',
+    chamada: 'Também fazemos meio a meio',
+  },
+
   // Itens vendidos por kg: o cliente escolhe quantas unidades quer; o valor sai na pesagem.
   notaPeso:
     'Preço por quilo. Escolha quantas unidades quiser: o valor final sai na pesagem e a gente te informa pelo WhatsApp.',

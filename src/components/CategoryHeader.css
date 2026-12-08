@@ -40,3 +40,14 @@
   font-size: var(--texto-xs);
   color: var(--cor-texto-suave);
 }
+
+.cabecalho-categoria__meia {
+  font-size: var(--texto-sm);
+  color: var(--cor-titulo);
+  text-decoration-color: var(--cor-moldura);
+  text-underline-offset: 4px;
+}
+
+.cabecalho-categoria__meia strong {
+  color: var(--cor-preco);
+}
