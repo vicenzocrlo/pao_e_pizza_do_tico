@@ -64,6 +64,7 @@ export default function Header() {
           <button
             type="button"
             className="cabecalho__icone"
+            data-abre-sacola
             onClick={abrir}
             aria-label={totalItens ? `Abrir sacola, ${totalItens} ${totalItens === 1 ? 'item' : 'itens'}` : 'Abrir sacola, vazia'}
           >

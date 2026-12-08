@@ -1,0 +1,69 @@
+.barra-sacola {
+  position: fixed;
+  left: var(--esp-3);
+  right: calc(58px + var(--esp-4) + var(--esp-3)); /* deixa espaço para o botão do WhatsApp */
+  bottom: calc(var(--esp-4) + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: 58px;
+  white-space: nowrap;
+  font-size: var(--texto-sm);
+  max-width: 420px;
+  padding: 0 var(--esp-4) 0 var(--esp-2);
+  border: 2px solid var(--cor-moldura);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-titulo);
+  color: var(--cor-cartao);
+  box-shadow: var(--sombra-flutuante);
+  font-weight: var(--peso-negrito);
+  text-align: left;
+}
+
+.barra-sacola:hover {
+  background: var(--cor-titulo-escuro);
+}
+
+.barra-sacola__icone {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--cor-cartao);
+  color: var(--cor-titulo);
+  flex: none;
+}
+
+.barra-sacola__contador {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-preco);
+  color: var(--cor-sobre-verde);
+  font-size: 0.75rem;
+  line-height: 20px;
+  text-align: center;
+}
+
+.barra-sacola__texto {
+  flex: 1;
+}
+
+.barra-sacola__total {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 420px) {
+  .barra-sacola {
+    gap: var(--esp-3);
+    padding: 0 var(--esp-5) 0 var(--esp-3);
+    font-size: var(--texto-base);
+  }
+}
