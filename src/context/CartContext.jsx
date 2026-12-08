@@ -3,8 +3,6 @@ import { categorias } from '../data/cardapio.js'
 
 const CHAVE_STORAGE = 'paoepizzadotico:sacola:v1'
 
-export const PASSO = { un: 1, kg: 0.5 }
-
 // ---------- Índice do cardápio (id do item → dados atuais) ----------
 // Usado para reconstruir a sacola salva com os preços atuais do cardapio.js.
 const indice = new Map()
@@ -45,8 +43,9 @@ function carregar() {
     const salvo = JSON.parse(window.localStorage.getItem(CHAVE_STORAGE))
     if (!salvo || !Array.isArray(salvo.linhas)) return vazio
     const linhas = salvo.linhas
-      .map((l) => criarLinha(l.id, l.formato, l.variacao, Number(l.quantidade)))
-      .filter((l) => l && l.quantidade > 0)
+      // quantidade sempre em unidades inteiras (versões antigas guardavam 0,5 kg)
+      .map((l) => criarLinha(l.id, l.formato, l.variacao, Math.ceil(Number(l.quantidade))))
+      .filter((l) => l && l.quantidade >= 1)
     return { linhas, cliente: { ...vazio.cliente, ...salvo.cliente } }
   } catch {
     return vazio
@@ -72,22 +71,22 @@ function reducer(estado, acao) {
       if (existente) return reducer(estado, { tipo: 'aumentar', chave })
       const nova = criarLinha(id, formato, variacao, 0)
       if (!nova) return estado
-      nova.quantidade = PASSO[nova.unidade]
+      nova.quantidade = 1
       return { ...estado, linhas: [...estado.linhas, nova] }
     }
     case 'aumentar':
       return {
         ...estado,
         linhas: estado.linhas.map((l) =>
-          l.chave === acao.chave ? { ...l, quantidade: l.quantidade + PASSO[l.unidade] } : l,
+          l.chave === acao.chave ? { ...l, quantidade: l.quantidade + 1 } : l,
         ),
       }
     case 'diminuir':
       return {
         ...estado,
         linhas: estado.linhas
-          .map((l) => (l.chave === acao.chave ? { ...l, quantidade: l.quantidade - PASSO[l.unidade] } : l))
-          .filter((l) => l.quantidade >= PASSO[l.unidade]),
+          .map((l) => (l.chave === acao.chave ? { ...l, quantidade: l.quantidade - 1 } : l))
+          .filter((l) => l.quantidade >= 1),
       }
     case 'remover':
       return { ...estado, linhas: estado.linhas.filter((l) => l.chave !== acao.chave) }
@@ -116,8 +115,7 @@ export function CartProvider({ children }) {
     return {
       linhas: estado.linhas,
       cliente: estado.cliente,
-      // contador do ícone: pizzas contam por unidade, itens por kg contam 1 por linha
-      totalItens: estado.linhas.reduce((n, l) => n + (l.unidade === 'kg' ? 1 : l.quantidade), 0),
+      totalItens: estado.linhas.reduce((n, l) => n + l.quantidade, 0),
       quantidadeDe,
       adicionar: (id, formato, variacao) => dispatch({ tipo: 'adicionar', id, formato, variacao }),
       aumentar: (chave) => dispatch({ tipo: 'aumentar', chave }),

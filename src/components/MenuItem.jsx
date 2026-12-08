@@ -53,14 +53,12 @@ function ControleVariante({ item, secao, unidade, variante }) {
     )
   }
 
-  const valor = item.preco * quantidade
   return (
     <div className="item__no-pedido">
       {variante.escolha && <span className="item__escolha item__escolha--rotulo">{variante.escolha}</span>}
       <QuantityStepper
         ref={refMais}
         quantidade={quantidade}
-        unidade={unidade}
         rotulo={rotulo}
         onMais={() => aumentar(chave)}
         onMenos={() => {
@@ -68,10 +66,8 @@ function ControleVariante({ item, secao, unidade, variante }) {
           diminuir(chave)
         }}
       />
-      <span className="item__subtotal">
-        {unidade === 'kg' ? `~${formatCurrency(valor)}` : formatCurrency(valor)}
-        {unidade === 'kg' && <span className="sr-only"> (estimativa)</span>}
-      </span>
+      {/* itens por kg não têm subtotal: o valor sai na pesagem */}
+      {unidade !== 'kg' && <span className="item__subtotal">{formatCurrency(item.preco * quantidade)}</span>}
     </div>
   )
 }
