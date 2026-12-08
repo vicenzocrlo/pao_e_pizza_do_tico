@@ -1,0 +1,38 @@
+.secao-cardapio + .secao-cardapio {
+  margin-top: var(--esp-6);
+  padding-top: var(--esp-5);
+  border-top: 1.5px solid var(--cor-moldura);
+}
+
+.secao-cardapio__titulo {
+  font-size: var(--texto-lg);
+  margin-bottom: var(--esp-4);
+}
+
+.secao-cardapio__unidade {
+  font-weight: var(--peso-medio);
+  text-transform: none;
+  font-size: var(--texto-sm);
+  color: var(--cor-texto-suave);
+  letter-spacing: 0;
+}
+
+/* Uma coluna no celular; duas no desktop, com o fio vertical dourado do cardápio */
+.secao-cardapio__lista {
+  display: grid;
+  gap: var(--esp-2);
+}
+
+@media (min-width: 860px) {
+  .secao-cardapio__lista {
+    display: block;
+    columns: 2;
+    column-gap: var(--esp-7);
+    column-rule: 1.5px solid var(--cor-moldura);
+  }
+
+  .secao-cardapio__lista > li {
+    break-inside: avoid;
+    margin-bottom: var(--esp-2);
+  }
+}

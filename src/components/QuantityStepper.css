@@ -1,0 +1,37 @@
+.seletor {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--cor-preco);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-cartao);
+}
+
+.seletor__botao {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cor-preco);
+  transition: background-color var(--transicao);
+}
+
+.seletor__botao:hover {
+  background: rgb(46 107 58 / 0.12);
+}
+
+.seletor__valor {
+  min-width: 4.2em;
+  text-align: center;
+  font-weight: var(--peso-negrito);
+  color: var(--cor-titulo);
+  font-size: var(--texto-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.seletor--compacto .seletor__botao {
+  width: 36px;
+  height: 36px;
+}

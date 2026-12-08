@@ -1,0 +1,177 @@
+/*
+ * Item do cardápio:  •  NOME ··························· R$ 67
+ *                       Descrição em letra menor
+ *                       [+ Adicionar]
+ */
+.item {
+  display: grid;
+  grid-template-columns: 0.9rem 1fr;
+  column-gap: var(--esp-2);
+  padding: var(--esp-3) 0;
+}
+
+
+/* bolinha bordô antes do nome */
+.item::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-top: 0.62em;
+  border-radius: 50%;
+  background: var(--cor-titulo);
+  justify-self: center;
+}
+
+/* thumbnail à direita, abaixo do preço: nomes e pontilhados continuam alinhados */
+.item__foto {
+  grid-area: foto;
+  display: block;
+  width: 64px;
+  padding: 3px;
+  margin: var(--esp-2) 2px 0 0;
+  background: var(--cor-papel-foto);
+  box-shadow: var(--sombra-foto);
+  transform: rotate(-2deg);
+  align-self: start;
+}
+
+.item:nth-child(even) .item__foto {
+  transform: rotate(1.6deg);
+}
+
+.item__foto img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.item__corpo {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'linha linha'
+    'descricao foto'
+    'acoes foto';
+  grid-template-rows: auto auto 1fr;
+  column-gap: var(--esp-3);
+}
+
+.item__linha {
+  grid-area: linha;
+}
+
+.item__descricao {
+  grid-area: descricao;
+}
+
+.item__acoes {
+  grid-area: acoes;
+  align-self: start;
+}
+
+/* ---------- A linha pontilhada ("leader") ---------- */
+.item__linha {
+  display: flex;
+  align-items: flex-end; /* o pontilhado e o preço se alinham à ÚLTIMA linha do nome */
+  gap: var(--esp-2);
+}
+
+.item__nome {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-weight: var(--peso-negrito);
+  font-size: var(--texto-md);
+  text-transform: uppercase;
+  color: var(--cor-titulo);
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+.item__leader {
+  flex: 1 1 1.5rem;
+  min-width: 1.5rem;
+  height: 0;
+  border-bottom: 2.5px dotted var(--cor-moldura);
+  /* sobe o pontilhado até perto da linha de base do texto */
+  margin-bottom: 0.4em;
+}
+
+.item__preco {
+  flex: none;
+  white-space: nowrap;
+  font-weight: var(--peso-negrito);
+  font-size: var(--texto-md);
+  color: var(--cor-preco);
+  line-height: 1.25;
+}
+
+.item__unidade {
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-medio);
+}
+
+.item__descricao {
+  margin-top: 2px;
+  font-size: var(--texto-sm);
+  color: var(--cor-texto);
+  line-height: 1.45;
+}
+
+/* ---------- Ações ---------- */
+.item__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2) var(--esp-3);
+  margin-top: var(--esp-2);
+}
+
+.item__adicionar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 var(--esp-4) 0 var(--esp-3);
+  border: 1.5px solid var(--cor-preco);
+  border-radius: var(--raio-pilula);
+  background: transparent;
+  color: var(--cor-preco);
+  font-weight: var(--peso-negrito);
+  font-size: var(--texto-sm);
+  transition: background-color var(--transicao), color var(--transicao);
+}
+
+.item__adicionar:hover {
+  background: var(--cor-preco);
+  color: var(--cor-sobre-verde);
+}
+
+.item__escolha {
+  text-transform: capitalize;
+}
+
+.item__no-pedido {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+}
+
+.item__escolha--rotulo {
+  font-weight: var(--peso-negrito);
+  font-size: var(--texto-sm);
+  color: var(--cor-titulo);
+}
+
+.item__subtotal {
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-negrito);
+  color: var(--cor-preco);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 768px) {
+  .item__foto {
+    width: 76px;
+  }
+}

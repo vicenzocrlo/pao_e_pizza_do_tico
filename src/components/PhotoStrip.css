@@ -1,0 +1,61 @@
+.faixa-fotos {
+  /* sangra até a borda da tela no celular, para o rolar lateral ficar natural */
+  margin-inline: calc(var(--esp-3) * -1);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.faixa-fotos::-webkit-scrollbar {
+  display: none;
+}
+
+.faixa-fotos__lista {
+  display: flex;
+  gap: var(--esp-4);
+  padding: var(--esp-4) var(--esp-4) var(--esp-5);
+  width: max-content;
+}
+
+.faixa-fotos__item {
+  flex: none;
+  width: min(72vw, 300px);
+  padding: 6px 6px 22px; /* borda de baixo maior, como uma foto revelada */
+  background: var(--cor-papel-foto);
+  box-shadow: var(--sombra-foto);
+  scroll-snap-align: center;
+  transform: rotate(-1.6deg);
+}
+
+.faixa-fotos__item:nth-child(2) {
+  transform: rotate(1.2deg) translateY(6px);
+}
+
+.faixa-fotos__item:nth-child(3) {
+  transform: rotate(-0.6deg);
+}
+
+.faixa-fotos__item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+@media (min-width: 900px) {
+  .faixa-fotos {
+    margin-inline: 0;
+    overflow: visible;
+  }
+
+  .faixa-fotos__lista {
+    width: auto;
+    justify-content: center;
+    gap: var(--esp-6);
+    padding-inline: 0;
+  }
+
+  .faixa-fotos__item {
+    width: auto;
+    flex: 0 1 320px;
+  }
+}

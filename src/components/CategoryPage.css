@@ -1,0 +1,13 @@
+.pagina-categoria {
+  padding-top: var(--esp-3);
+}
+
+.pagina-categoria__cardapio {
+  margin-top: var(--esp-2);
+}
+
+@media (min-width: 900px) {
+  .pagina-categoria__cardapio {
+    margin-top: var(--esp-4);
+  }
+}

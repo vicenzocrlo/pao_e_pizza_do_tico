@@ -1,0 +1,42 @@
+.cabecalho-categoria {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-4);
+  text-align: center;
+}
+
+.cabecalho-categoria__titulo {
+  font-size: var(--texto-2xl);
+}
+
+.cabecalho-categoria__subtitulo {
+  display: block;
+}
+
+.cabecalho-categoria__intro {
+  max-width: 62ch;
+  font-weight: var(--peso-medio);
+  color: var(--cor-texto);
+}
+
+/* aviso: discreto, entre filetes dourados, como uma nota do cardápio */
+.cabecalho-categoria__aviso {
+  max-width: 60ch;
+  padding: var(--esp-2) var(--esp-4);
+  border-top: 1px solid var(--cor-moldura);
+  border-bottom: 1px solid var(--cor-moldura);
+  color: var(--cor-titulo);
+  font-weight: var(--peso-medio);
+  font-size: var(--texto-sm);
+}
+
+.cabecalho-categoria__aviso span {
+  color: var(--cor-moldura);
+}
+
+.cabecalho-categoria__nota {
+  max-width: 60ch;
+  font-size: var(--texto-xs);
+  color: var(--cor-texto-suave);
+}

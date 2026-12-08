@@ -1,3 +1,5 @@
+import CategoryPage from '../components/CategoryPage.jsx'
+
 export default function Pizzas() {
-  return <div className="container"><h1 className="titulo-cardapio">Pizzas</h1></div>
+  return <CategoryPage slug="pizzas" />
 }
