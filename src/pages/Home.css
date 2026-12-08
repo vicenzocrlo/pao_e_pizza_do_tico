@@ -35,7 +35,7 @@
   max-width: 34ch;
 }
 
-/* selos: "Entrega grátis" (verde) e "Pix ou dinheiro" (bordô), como carimbos tortos.
+/* selos: "Entrega grátis" (verde) e "Pix ou dinheiro" (bordô), como carimbos.
    Lado a lado quando cabem; em celular estreito, um embaixo do outro. */
 .hero__selos {
   display: flex;
@@ -57,14 +57,12 @@
   letter-spacing: 0.02em;
   font-size: var(--texto-xs);
   white-space: nowrap;
-  transform: rotate(-2deg);
   background: var(--cor-cartao);
 }
 
 .hero__selo--pagamento {
   border-color: var(--cor-titulo);
   color: var(--cor-titulo);
-  transform: rotate(1.5deg);
 }
 
 .hero__acoes {
