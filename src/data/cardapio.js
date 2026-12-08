@@ -11,7 +11,6 @@
  *   nome       como aparece no cardápio
  *   descricao  (opcional) ingredientes, em letra menor
  *   preco      número. Pizzas: preço por pizza. Demais: preço por kg
- *   foto       (opcional) thumbnail do item — use foto('caminho', largura, altura, 'descrição')
  *   nomeCurto  (opcional) como o item aparece na mensagem do WhatsApp, quando o nome é longo
  *   variacoes  (opcional) escolhas do cliente, ex.: ['preta', 'verde']. Vira um botão para cada.
  *
@@ -77,17 +76,17 @@ export const categorias = [
         id: 'pizzas-classicas',
         titulo: null, // seção única — o título da página já diz tudo
         itens: [
-          { id: 'pizza-margherita', nome: 'Margherita', descricao: 'Muçarela, rodelas de tomate, manjericão fresco e azeitona', preco: 67, foto: FOTOS.pizzaMargherita },
+          { id: 'pizza-margherita', nome: 'Margherita', descricao: 'Muçarela, rodelas de tomate, manjericão fresco e azeitona', preco: 67 },
           { id: 'pizza-margherita-napolitana', nome: 'Margherita Tradicional Napolitana', descricao: 'Muçarela de búfala, manjericão fresco e azeitona', preco: 78 },
           { id: 'pizza-calabresa', nome: 'Calabresa', descricao: 'Calabresa, cebola roxa e azeitona', preco: 67 },
-          { id: 'pizza-calabresa-mucarela', nome: 'Calabresa com Muçarela', descricao: 'Calabresa, muçarela, cebola roxa e azeitona', preco: 73, foto: FOTOS.pizzaCalabresaMucarela },
-          { id: 'pizza-calabresa-catupiry', nome: 'Calabresa com Catupiry', descricao: 'Calabresa, catupiry, cebola roxa e azeitona', preco: 76, foto: FOTOS.pizzaCalabresaCatupiry },
+          { id: 'pizza-calabresa-mucarela', nome: 'Calabresa com Muçarela', descricao: 'Calabresa, muçarela, cebola roxa e azeitona', preco: 73 },
+          { id: 'pizza-calabresa-catupiry', nome: 'Calabresa com Catupiry', descricao: 'Calabresa, catupiry, cebola roxa e azeitona', preco: 76 },
           { id: 'pizza-frango-catupiry', nome: 'Frango com Catupiry', descricao: 'Frango desfiado temperado, catupiry e azeitona', preco: 90 },
           { id: 'pizza-mucarela', nome: 'Muçarela', descricao: 'Muçarela, orégano fresco e azeitona', preco: 62 },
           { id: 'pizza-portuguesa', nome: 'Portuguesa', descricao: 'Azeitonas pretas fatiadas, cebola roxa, ovo cozido, presunto e muçarela', preco: 78 },
-          { id: 'pizza-atum', nome: 'Atum', descricao: 'Atum, muçarela, rodelas de tomate e azeitona', preco: 95, foto: FOTOS.pizzaAtum },
+          { id: 'pizza-atum', nome: 'Atum', descricao: 'Atum, muçarela, rodelas de tomate e azeitona', preco: 95 },
           { id: 'pizza-pepperoni', nome: 'Pepperoni com Muçarela', descricao: 'Pepperoni Ceratti, muçarela e azeitona', preco: 83 },
-          { id: 'pizza-abobrinha', nome: 'Abobrinha', descricao: 'Abobrinha marinada no azeite e alho, parmesão, bacon, alho poró e azeitona', preco: 67, foto: FOTOS.pizzaAbobrinha },
+          { id: 'pizza-abobrinha', nome: 'Abobrinha', descricao: 'Abobrinha marinada no azeite e alho, parmesão, bacon, alho poró e azeitona', preco: 67 },
           { id: 'pizza-palmito', nome: 'Palmito', descricao: 'Palmito, muçarela e azeitona', preco: 83 },
           { id: 'pizza-4-queijos', nome: '4 Queijos', descricao: 'Muçarela, provolone, parmesão, catupiry e azeitona', preco: 83 },
           { id: 'pizza-5-queijos', nome: '5 Queijos', descricao: 'Muçarela, provolone, parmesão, catupiry, gorgonzola e azeitona', preco: 89 },
@@ -118,7 +117,7 @@ export const categorias = [
         titulo: 'Filão ou Redondo Natural',
         formatos: ['Filão', 'Redondo'],
         itens: [
-          { id: 'pao-branco', nome: 'Branco', preco: 31, foto: FOTOS.filaoBrancoCortado },
+          { id: 'pao-branco', nome: 'Branco', preco: 31 },
           { id: 'pao-integral', nome: '100% Integral', preco: 32 },
           { id: 'pao-centeio', nome: 'Centeio', preco: 33 },
           { id: 'pao-curcuma-alho', nome: 'Cúrcuma com alho', preco: 32 },
@@ -129,10 +128,10 @@ export const categorias = [
         titulo: 'Filão Recheado',
         prefixo: 'Filão Recheado',
         itens: [
-          { id: 'filao-calabresa', nome: 'Calabresa', preco: 48, foto: FOTOS.filaoRecheadoCalabresa },
+          { id: 'filao-calabresa', nome: 'Calabresa', preco: 48 },
           { id: 'filao-azeitona', nome: 'Azeitona preta ou verde', nomeCurto: 'Azeitona', variacoes: ['preta', 'verde'], preco: 52 },
           { id: 'filao-bauru', nome: 'Bauru', preco: 52 },
-          { id: 'filao-4-queijos', nome: '4 Queijos', preco: 55, foto: FOTOS.filaoRecheado4Queijos },
+          { id: 'filao-4-queijos', nome: '4 Queijos', preco: 55 },
         ],
       },
     ],
@@ -161,12 +160,12 @@ export const categorias = [
         prefixo: 'Focaccia',
         itens: [
           { id: 'focaccia-tradicional', nome: 'Tradicional', preco: 40 },
-          { id: 'focaccia-tomatinhos', nome: 'Tomatinhos', preco: 50, foto: FOTOS.focacciaTomatinhos },
+          { id: 'focaccia-tomatinhos', nome: 'Tomatinhos', preco: 50 },
           { id: 'focaccia-azeitonas', nome: 'Azeitonas verdes ou pretas', nomeCurto: 'Azeitonas', variacoes: ['verdes', 'pretas'], preco: 50 },
           { id: 'focaccia-calabresa', nome: 'Calabresa', preco: 50 },
-          { id: 'focaccia-tomatinhos-azeitonas', nome: 'Tomatinhos e azeitonas', preco: 50, foto: FOTOS.focacciaTomatinhosAzeitonas },
+          { id: 'focaccia-tomatinhos-azeitonas', nome: 'Tomatinhos e azeitonas', preco: 50 },
           { id: 'focaccia-abobrinha', nome: 'Abobrinha, parmesão e bacon', preco: 60 },
-          { id: 'focaccia-tomatinhos-coalho', nome: 'Tomatinhos e queijo coalho', preco: 60, foto: FOTOS.focacciaTomatinhosCoalho },
+          { id: 'focaccia-tomatinhos-coalho', nome: 'Tomatinhos e queijo coalho', preco: 60 },
           { id: 'focaccia-tomatinhos-catupiry', nome: 'Tomatinhos e catupiry', preco: 60 },
         ],
       },
@@ -195,7 +194,7 @@ export const categorias = [
         titulo: null,
         prefixo: 'Tortano',
         itens: [
-          { id: 'tortano', nome: 'Tortano', nomeCurto: '', preco: 60, foto: FOTOS.tortanoCortado },
+          { id: 'tortano', nome: 'Tortano', nomeCurto: '', preco: 60 },
           { id: 'tortano-bauru', nome: 'Bauru', preco: 62 },
           { id: 'tortano-4-queijos', nome: '4 Queijos', preco: 64 },
         ],

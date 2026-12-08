@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { chaveDaLinha, montarRotulo, useCart } from '../context/CartContext.jsx'
 import { formatCurrency, formatPreco } from '../utils/formatCurrency.js'
-import Foto from './Foto.jsx'
 import Icone from './Icone.jsx'
 import QuantityStepper from './QuantityStepper.jsx'
 import './MenuItem.css'
@@ -98,11 +97,6 @@ export default function MenuItem({ item, secao, unidade }) {
             )}
           </p>
         </div>
-        {item.foto && (
-          <span className="item__foto">
-            <Foto foto={item.foto} sizes="80px" />
-          </span>
-        )}
         {item.descricao && <p className="item__descricao">{item.descricao}</p>}
         <div className="item__acoes">
           {variantes.map((v) => (
