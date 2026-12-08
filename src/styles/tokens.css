@@ -7,6 +7,8 @@
   --cor-fundo: #f6ead6;            /* creme do papel do cardápio */
   --cor-cartao: #fbf3e6;           /* creme mais claro dos cartões */
   --cor-cartao-escuro: #efdfc4;    /* creme queimado, para hover/realce */
+  --cor-papel-foto: #fffdf8;       /* borda branca das fotos "impressas" */
+  --cor-fita: rgb(232 214 178 / 0.85); /* fita adesiva segurando a foto */
 
   --cor-moldura: #a8742a;          /* marrom-dourado da moldura e separadores (decorativo) */
   --cor-moldura-texto: #7d5519;    /* mesmo tom, escurecido para passar AA quando é texto */

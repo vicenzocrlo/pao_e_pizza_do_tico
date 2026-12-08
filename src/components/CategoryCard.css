@@ -1,0 +1,76 @@
+.cartao-categoria {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--esp-3);
+  background: var(--cor-cartao);
+  border: 1.5px solid var(--cor-moldura);
+  border-radius: var(--raio-md);
+  text-decoration: none;
+  color: inherit;
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+.cartao-categoria:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgb(var(--cor-sombra) / 0.14);
+}
+
+/* foto como uma cópia impressa, levemente torta */
+.cartao-categoria__foto {
+  display: block;
+  padding: 6px;
+  background: var(--cor-papel-foto);
+  box-shadow: var(--sombra-foto);
+  transform: rotate(-1.2deg);
+  transition: transform var(--transicao);
+}
+
+.cartao-categoria--dir .cartao-categoria__foto {
+  transform: rotate(1.1deg);
+}
+
+.cartao-categoria:hover .cartao-categoria__foto {
+  transform: rotate(0deg);
+}
+
+.cartao-categoria__foto img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.cartao-categoria__texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-1);
+  padding: var(--esp-4) var(--esp-1) var(--esp-1);
+  flex: 1;
+}
+
+.cartao-categoria__titulo {
+  font-weight: var(--peso-extra);
+  font-size: var(--texto-xl);
+  text-transform: uppercase;
+  color: var(--cor-titulo);
+  line-height: 1.1;
+}
+
+.cartao-categoria__chamada {
+  color: var(--cor-texto);
+}
+
+.cartao-categoria__ver {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  margin-top: auto;
+  padding-top: var(--esp-2);
+  font-weight: var(--peso-negrito);
+  color: var(--cor-preco);
+}
+
+.cartao-categoria:hover .cartao-categoria__ver {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
