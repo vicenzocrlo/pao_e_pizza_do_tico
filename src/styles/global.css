@@ -142,3 +142,34 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Tela de erro geral (ErrorBoundary) ---------- */
+.erro-geral {
+  padding-top: var(--esp-7);
+}
+
+.erro-geral__moldura {
+  display: grid;
+  gap: var(--esp-4);
+  text-align: center;
+}
+
+.erro-geral__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--esp-3);
+}
+
+.erro-geral__botao {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--esp-5);
+  border: 2px solid var(--cor-titulo);
+  border-radius: var(--raio-pilula);
+  background: transparent;
+  color: var(--cor-titulo);
+  font-weight: var(--peso-negrito);
+  text-decoration: none;
+}
