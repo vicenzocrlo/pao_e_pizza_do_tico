@@ -1,101 +1,23 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useState } from 'react'
-import { categorias } from '../data/cardapio.js'
+import { CHAVE_STORAGE, carregarDe, estadoVazio, reducer, serializar } from './sacola.js'
 
-const CHAVE_STORAGE = 'paoepizzadotico:sacola:v1'
-
-// ---------- Índice do cardápio (id do item → dados atuais) ----------
-// Usado para reconstruir a sacola salva com os preços atuais do cardapio.js.
-const indice = new Map()
-categorias.forEach((categoria) =>
-  categoria.secoes.forEach((secao) =>
-    secao.itens.forEach((item) => indice.set(item.id, { item, secao, categoria })),
-  ),
-)
-
-/** Nome do item na sacola e na mensagem, ex.: "Filão Branco", "Focaccia Azeitonas verdes". */
-export function montarRotulo(secao, item, formato, variacao) {
-  const nome = item.nomeCurto ?? item.nome
-  return [formato, secao.prefixo, nome, variacao].filter(Boolean).join(' ')
-}
-
-export const chaveDaLinha = (id, formato, variacao) => [id, formato ?? '', variacao ?? ''].join('|')
-
-function criarLinha(id, formato, variacao, quantidade) {
-  const ref = indice.get(id)
-  if (!ref) return null
-  const { item, secao, categoria } = ref
-  return {
-    chave: chaveDaLinha(id, formato, variacao),
-    id,
-    formato: formato ?? null,
-    variacao: variacao ?? null,
-    rotulo: montarRotulo(secao, item, formato, variacao),
-    preco: item.preco,
-    unidade: categoria.unidade,
-    quantidade,
-  }
-}
+// Os componentes continuam importando estes dois daqui.
+export { chaveDaLinha, montarRotulo } from './sacola.js'
 
 // ---------- localStorage (sempre protegido: modo privado, cota cheia etc.) ----------
 function carregar() {
-  const vazio = { linhas: [], cliente: { nome: '', endereco: '', observacoes: '' } }
   try {
-    const salvo = JSON.parse(window.localStorage.getItem(CHAVE_STORAGE))
-    if (!salvo || !Array.isArray(salvo.linhas)) return vazio
-    const linhas = salvo.linhas
-      // quantidade sempre em unidades inteiras (versões antigas guardavam 0,5 kg)
-      .map((l) => criarLinha(l.id, l.formato, l.variacao, Math.ceil(Number(l.quantidade))))
-      .filter((l) => l && l.quantidade >= 1)
-    return { linhas, cliente: { ...vazio.cliente, ...salvo.cliente } }
+    return carregarDe(window.localStorage.getItem(CHAVE_STORAGE))
   } catch {
-    return vazio
+    return estadoVazio()
   }
 }
 
 function salvar(estado) {
   try {
-    const linhas = estado.linhas.map(({ id, formato, variacao, quantidade }) => ({ id, formato, variacao, quantidade }))
-    window.localStorage.setItem(CHAVE_STORAGE, JSON.stringify({ linhas, cliente: estado.cliente }))
+    window.localStorage.setItem(CHAVE_STORAGE, serializar(estado))
   } catch {
     // sem localStorage: a sacola segue funcionando só na memória
-  }
-}
-
-// ---------- Reducer ----------
-function reducer(estado, acao) {
-  switch (acao.tipo) {
-    case 'adicionar': {
-      const { id, formato, variacao } = acao
-      const chave = chaveDaLinha(id, formato, variacao)
-      const existente = estado.linhas.find((l) => l.chave === chave)
-      if (existente) return reducer(estado, { tipo: 'aumentar', chave })
-      const nova = criarLinha(id, formato, variacao, 0)
-      if (!nova) return estado
-      nova.quantidade = 1
-      return { ...estado, linhas: [...estado.linhas, nova] }
-    }
-    case 'aumentar':
-      return {
-        ...estado,
-        linhas: estado.linhas.map((l) =>
-          l.chave === acao.chave ? { ...l, quantidade: l.quantidade + 1 } : l,
-        ),
-      }
-    case 'diminuir':
-      return {
-        ...estado,
-        linhas: estado.linhas
-          .map((l) => (l.chave === acao.chave ? { ...l, quantidade: l.quantidade - 1 } : l))
-          .filter((l) => l.quantidade >= 1),
-      }
-    case 'remover':
-      return { ...estado, linhas: estado.linhas.filter((l) => l.chave !== acao.chave) }
-    case 'limpar':
-      return { ...estado, linhas: [] }
-    case 'cliente':
-      return { ...estado, cliente: { ...estado.cliente, [acao.campo]: acao.valor } }
-    default:
-      return estado
   }
 }
 

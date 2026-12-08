@@ -1,5 +1,6 @@
 import config from '../data/config.js'
 import { formatCurrency, formatPrecoKg, formatQuantidade } from './formatCurrency.js'
+import { limparTexto } from './texto.js'
 
 /** Subtotal só existe para itens com preço fechado (pizzas). Itens por kg: null, o valor sai na pesagem. */
 export const subtotal = (item) => (item.unidade === 'kg' ? null : item.preco * item.quantidade)
@@ -26,13 +27,13 @@ export function buildWhatsAppMessage(itens, cliente = {}) {
   const linhas = ['Olá! Gostaria de fazer um pedido:']
 
   const dados = [
-    ['Nome', cliente.nome],
-    ['Endereço de entrega', cliente.endereco],
-    ['Observações', cliente.observacoes],
-  ].filter(([, valor]) => valor?.trim())
+    ['Nome', limparTexto(cliente.nome, 80).trim()],
+    ['Endereço de entrega', limparTexto(cliente.endereco, 200).trim()],
+    ['Observações', limparTexto(cliente.observacoes, 500).trim()],
+  ].filter(([, valor]) => valor)
   if (dados.length) {
     linhas.push('')
-    dados.forEach(([rotulo, valor]) => linhas.push(`${rotulo}: ${valor.trim()}`))
+    dados.forEach(([rotulo, valor]) => linhas.push(`${rotulo}: ${valor}`))
   }
 
   if (pizzas.length) {

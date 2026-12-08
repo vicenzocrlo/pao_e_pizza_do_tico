@@ -4,6 +4,7 @@ import config from '../data/config.js'
 import { categoriaPorSlug, ordemNavegacao } from '../data/cardapio.js'
 import { useCart } from '../context/CartContext.jsx'
 import { buildWhatsAppLink, subtotal } from '../utils/buildWhatsAppMessage.js'
+import { LIMITES_CLIENTE } from '../context/sacola.js'
 import { formatCurrency, formatPreco, formatPrecoKg } from '../utils/formatCurrency.js'
 import Icone from './Icone.jsx'
 import QuantityStepper from './QuantityStepper.jsx'
@@ -174,6 +175,7 @@ export default function CartDrawer() {
                   <input
                     type="text"
                     name="nome"
+                    maxLength={LIMITES_CLIENTE.nome}
                     autoComplete="name"
                     value={cliente.nome}
                     onChange={(e) => atualizarCliente('nome', e.target.value)}
@@ -186,6 +188,7 @@ export default function CartDrawer() {
                   <input
                     type="text"
                     name="endereco"
+                    maxLength={LIMITES_CLIENTE.endereco}
                     autoComplete="street-address"
                     value={cliente.endereco}
                     onChange={(e) => atualizarCliente('endereco', e.target.value)}
@@ -195,6 +198,7 @@ export default function CartDrawer() {
                   <span>Observações</span>
                   <textarea
                     name="observacoes"
+                    maxLength={LIMITES_CLIENTE.observacoes}
                     rows={3}
                     placeholder="Ex.: sem cebola, ponto de referência…"
                     value={cliente.observacoes}
