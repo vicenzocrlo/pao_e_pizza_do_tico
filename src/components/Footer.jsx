@@ -48,7 +48,7 @@ export default function Footer() {
             <span className="rodape__endereco">
               <Icone nome="mapa" tamanho={22} />
               <span>
-                <span className="rodape__rotulo">Retirada: </span>
+                <span className="rodape__rotulo">Entregas a partir de: </span>
                 {config.endereco}
               </span>
             </span>
