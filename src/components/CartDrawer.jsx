@@ -208,7 +208,7 @@ export default function CartDrawer() {
                 </label>
               </fieldset>
 
-              <ResumoPedido linhas={linhas} />
+              <ResumoPedido linhas={linhas} cliente={cliente} />
             </div>
 
             <footer className="sacola__rodape">

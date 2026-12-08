@@ -165,3 +165,27 @@
   font-size: var(--texto-xs);
   color: var(--cor-texto-suave);
 }
+
+/* ---------- Baixar o resumo em PDF ---------- */
+.resumo__baixar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  width: 100%;
+  min-height: 44px;
+  margin-top: var(--esp-3);
+  padding: 0 var(--esp-4);
+  border: 1.5px solid var(--cor-titulo);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-cartao);
+  color: var(--cor-titulo);
+  font-weight: var(--peso-negrito);
+  font-size: var(--texto-sm);
+  transition: background-color var(--transicao), color var(--transicao);
+}
+
+.resumo__baixar:hover {
+  background: var(--cor-titulo);
+  color: var(--cor-cartao);
+}

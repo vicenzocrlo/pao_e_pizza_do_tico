@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import config from '../data/config.js'
-import { calcularTotais, subtotal } from '../utils/buildWhatsAppMessage.js'
-import { formatCurrency, formatPrecoKg, formatQuantidade } from '../utils/formatCurrency.js'
+import { montarResumo } from '../utils/resumo.js'
+import { gerarPdfResumo, nomeArquivoResumo } from '../utils/pdfResumo.js'
+import Icone from './Icone.jsx'
 import './ResumoPedido.css'
 
 function Linha({ esquerda, direita, destaque = false }) {
@@ -56,62 +57,61 @@ function ChavePix() {
   )
 }
 
+/** Baixa o PDF do resumo (gerado no navegador, sem enviar nada para lugar nenhum). */
+function baixarPdf(linhas, cliente) {
+  const agora = new Date()
+  const geradoEm = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(agora)
+  const bytes = gerarPdfResumo({ linhas, cliente, geradoEm })
+  const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = nomeArquivoResumo(agora)
+  document.body.append(link)
+  link.click()
+  link.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 10000)
+}
+
 /** Resumo do pedido em cartão estilo cardápio, logo acima do botão de enviar. */
-export default function ResumoPedido({ linhas }) {
-  const pizzas = linhas.filter((l) => l.unidade !== 'kg')
-  const porKg = linhas.filter((l) => l.unidade === 'kg')
-  const { totalPizzas, temPizzas, temItensPorKg } = calcularTotais(linhas)
+export default function ResumoPedido({ linhas, cliente }) {
+  const { grupos, totais, notaPesagem } = montarResumo(linhas)
 
   return (
-    <section className="resumo" aria-labelledby="resumo-titulo">
-      <h3 id="resumo-titulo" className="titulo-cardapio resumo__titulo">
-        Resumo do pedido
-      </h3>
+    <>
+      <section className="resumo" aria-labelledby="resumo-titulo">
+        <h3 id="resumo-titulo" className="titulo-cardapio resumo__titulo">
+          Resumo do pedido
+        </h3>
 
-      {temPizzas && (
-        <>
-          <p className="resumo__grupo">Pizzas</p>
-          <dl className="resumo__lista">
-            {pizzas.map((l) => (
-              <Linha key={l.chave} esquerda={`${formatQuantidade(l.quantidade)} ${l.rotulo}`} direita={formatCurrency(subtotal(l))} />
-            ))}
-          </dl>
-        </>
-      )}
+        {grupos.map((grupo) => (
+          <div key={grupo.titulo}>
+            <p className="resumo__grupo">{grupo.titulo}</p>
+            <dl className="resumo__lista">
+              {grupo.itens.map((item) => (
+                <Linha key={item.chave} esquerda={item.esquerda} direita={item.direita} />
+              ))}
+            </dl>
+          </div>
+        ))}
 
-      {temItensPorKg && (
-        <>
-          <p className="resumo__grupo">Encomenda — pães, tortanos e focaccias</p>
-          <dl className="resumo__lista">
-            {porKg.map((l) => (
-              <Linha key={l.chave} esquerda={`${formatQuantidade(l.quantidade)} ${l.rotulo}`} direita={formatPrecoKg(l.preco)} />
-            ))}
-          </dl>
-        </>
-      )}
+        <dl className="resumo__lista resumo__totais">
+          {totais.map((t) => (
+            <Linha key={t.esquerda} esquerda={t.esquerda} direita={t.direita} destaque={t.destaque} />
+          ))}
+        </dl>
+        {notaPesagem && <p className="resumo__nota">{notaPesagem}</p>}
 
-      <dl className="resumo__lista resumo__totais">
-        {config.entrega.temEntrega && <Linha esquerda="Entrega" direita={config.entrega.textoSacola} />}
-        {temPizzas && temItensPorKg ? (
-          <>
-            <Linha destaque esquerda="Total das pizzas" direita={formatCurrency(totalPizzas)} />
-            <Linha esquerda="Encomenda" direita={config.valorNaPesagem} />
-          </>
-        ) : (
-          <Linha destaque esquerda="Total" direita={temPizzas ? formatCurrency(totalPizzas) : config.valorNaPesagem} />
-        )}
-      </dl>
-      {temItensPorKg && (
-        <p className="resumo__nota">
-          Os itens por kg são pesados na hora: a gente te passa o valor final pelo WhatsApp.
-        </p>
-      )}
+        <div className="resumo__pagamento">
+          <p className="resumo__aviso">{config.pagamento.aviso}</p>
+          <ChavePix />
+          <p className="resumo__quando">{config.pagamento.quando}</p>
+        </div>
+      </section>
 
-      <div className="resumo__pagamento">
-        <p className="resumo__aviso">{config.pagamento.aviso}</p>
-        <ChavePix />
-        <p className="resumo__quando">{config.pagamento.quando}</p>
-      </div>
-    </section>
+      <button type="button" className="resumo__baixar" onClick={() => baixarPdf(linhas, cliente)}>
+        <Icone nome="baixar" tamanho={20} />
+        Baixar resumo em PDF
+      </button>
+    </>
   )
 }

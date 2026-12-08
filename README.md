@@ -46,6 +46,19 @@ Pães, focaccias e tortanos aparecem com o preço por kg, mas o cliente escolhe 
 Esses itens não têm subtotal no site: na sacola, no "Resumo do pedido" e na mensagem aparecem como "na pesagem".
 Só as pizzas somam um total fechado.
 
+### Pizza meio a meio
+
+No fim da página de Pizzas há o montador "Meio a meio": o cliente escolhe dois sabores diferentes e o valor é sempre
+o da **metade mais cara** (ex.: Atum + Margherita = preço da Atum). Isso vale para qualquer categoria com
+`meioAMeio: true` em `src/data/cardapio.js`. Os textos ("Escolha dois sabores…") ficam em `config.meioAMeio`.
+Mudou o preço de um sabor? A meio a meio acompanha sozinha.
+
+### Resumo em PDF
+
+Abaixo do "Resumo do pedido", na sacola, o botão "Baixar resumo em PDF" gera o arquivo no próprio celular do cliente
+(nada é enviado para servidor). O PDF mostra os mesmos itens, totais e dados de pagamento do resumo da tela e avisa
+que não é comprovante de pagamento. O código está em `src/utils/pdfResumo.js` e não usa nenhuma biblioteca.
+
 ## Trocar fotos
 
 1. Coloque a foto nova em `public/images/<categoria>/`, de preferência em `.webp` e com até ~1600 px no lado maior.
