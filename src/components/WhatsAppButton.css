@@ -1,0 +1,66 @@
+/* Pílula verde do cardápio: círculo branco com o ícone + número em negrito */
+.whatsapp-pilula {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-3);
+  padding: 6px var(--esp-5) 6px 6px;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-whatsapp);
+  color: var(--cor-sobre-verde);
+  font-weight: var(--peso-negrito);
+  font-size: var(--texto-md);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: background-color var(--transicao), transform var(--transicao);
+}
+
+.whatsapp-pilula:hover {
+  background: var(--cor-whatsapp-escuro);
+}
+
+.whatsapp-pilula:active {
+  transform: translateY(1px);
+}
+
+.whatsapp-pilula__icone {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--cor-sobre-verde);
+  color: var(--cor-whatsapp);
+}
+
+@media (min-width: 768px) {
+  .whatsapp-pilula {
+    font-size: var(--texto-lg);
+  }
+}
+
+/* Botão flutuante */
+.whatsapp-flutuante {
+  position: fixed;
+  right: var(--esp-4);
+  bottom: calc(var(--esp-4) + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--cor-whatsapp);
+  color: var(--cor-sobre-verde);
+  box-shadow: var(--sombra-flutuante);
+  border: 3px solid var(--cor-cartao);
+  transition: background-color var(--transicao), transform var(--transicao);
+}
+
+.whatsapp-flutuante:hover {
+  background: var(--cor-whatsapp-escuro);
+  transform: scale(1.05);
+}
+
+.whatsapp-flutuante:focus-visible {
+  border-radius: 50%;
+}

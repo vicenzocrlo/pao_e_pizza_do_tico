@@ -1,0 +1,75 @@
+/*
+ * Tokens de design — tirados do cardápio de pizzas impresso.
+ * Toda cor, espaçamento e raio do site sai daqui.
+ */
+:root {
+  /* ---------- Cores ---------- */
+  --cor-fundo: #f6ead6;            /* creme do papel do cardápio */
+  --cor-cartao: #fbf3e6;           /* creme mais claro dos cartões */
+  --cor-cartao-escuro: #efdfc4;    /* creme queimado, para hover/realce */
+
+  --cor-moldura: #a8742a;          /* marrom-dourado da moldura e separadores (decorativo) */
+  --cor-moldura-texto: #7d5519;    /* mesmo tom, escurecido para passar AA quando é texto */
+
+  --cor-titulo: #5a1f14;           /* bordô escuro de títulos, nomes e bolinhas */
+  --cor-texto: #4a3a2e;            /* marrom acinzentado do texto corrido e descrições */
+  --cor-texto-suave: #6b5848;      /* legendas e notas (AA sobre os dois cremes) */
+
+  --cor-preco: #2e6b3a;            /* verde escuro dos preços */
+  --cor-whatsapp: #25874a;         /* pílula verde do WhatsApp */
+  --cor-whatsapp-escuro: #1d6c3b;  /* hover da pílula */
+  --cor-sobre-verde: #ffffff;
+
+  --cor-foco: #1f5fbf;             /* anel de foco: azul, contrasta com creme e com verde */
+  --cor-sombra: 90 31 20;          /* rgb do bordô, para sombras quentes */
+
+  /* ---------- Tipografia ---------- */
+  --fonte: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-negrito: 700;
+  --peso-extra: 800;
+
+  --texto-xs: 0.8125rem;   /* 13px */
+  --texto-sm: 0.875rem;    /* 14px */
+  --texto-base: 1rem;      /* 16px */
+  --texto-md: 1.0625rem;   /* 17px */
+  --texto-lg: 1.25rem;     /* 20px */
+  --texto-xl: clamp(1.5rem, 1.1rem + 1.6vw, 2rem);
+  --texto-2xl: clamp(1.75rem, 1.1rem + 3vw, 2.75rem);
+
+  /* ---------- Espaçamentos ---------- */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --esp-7: 3rem;
+  --esp-8: 4rem;
+
+  /* ---------- Raios ---------- */
+  --raio-sm: 6px;
+  --raio-md: 12px;
+  --raio-lg: 18px;          /* canto da moldura externa */
+  --raio-pilula: 999px;
+
+  /* ---------- Moldura dupla ---------- */
+  --moldura-borda-externa: 2px;
+  --moldura-borda-interna: 1px;
+  --moldura-recuo: 5px;     /* distância entre as duas linhas */
+
+  /* ---------- Layout ---------- */
+  --largura-max: 1120px;
+  --altura-cabecalho: 64px;
+  --sombra-foto: 0 2px 4px rgb(var(--cor-sombra) / 0.12), 0 8px 18px rgb(var(--cor-sombra) / 0.12);
+  --sombra-flutuante: 0 4px 14px rgb(0 0 0 / 0.22);
+  --transicao: 160ms ease;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --altura-cabecalho: 72px;
+    --moldura-recuo: 7px;
+  }
+}

@@ -1,0 +1,98 @@
+.rodape {
+  margin-top: var(--esp-7);
+  /* espaço extra para os botões flutuantes não cobrirem o conteúdo */
+  padding: var(--esp-6) 0 calc(var(--esp-8) + var(--esp-6));
+  border-top: 1.5px solid var(--cor-moldura);
+  box-shadow: inset 0 4px 0 var(--cor-fundo), inset 0 5px 0 var(--cor-moldura);
+  background: var(--cor-cartao);
+  font-size: var(--texto-sm);
+}
+
+.rodape__grade {
+  display: grid;
+  gap: var(--esp-5);
+}
+
+.rodape__marca {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.rodape__logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1.5px solid var(--cor-moldura);
+}
+
+.rodape__nome {
+  font-weight: var(--peso-extra);
+  text-transform: uppercase;
+  color: var(--cor-titulo);
+  font-size: var(--texto-base);
+}
+
+.rodape__lema {
+  color: var(--cor-texto-suave);
+}
+
+.rodape__contatos {
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.rodape__contatos a,
+.rodape__endereco {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: 44px;
+  color: var(--cor-texto);
+  text-decoration: none;
+}
+
+.rodape__contatos a {
+  font-weight: var(--peso-medio);
+}
+
+.rodape__contatos a:hover span {
+  text-decoration: underline;
+}
+
+.rodape__contatos svg {
+  color: var(--cor-titulo);
+  flex: none;
+}
+
+.rodape__rotulo {
+  font-weight: var(--peso-negrito);
+}
+
+.rodape__nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-1) var(--esp-4);
+}
+
+.rodape__nav a {
+  display: inline-block;
+  padding: var(--esp-2) 0;
+  font-weight: var(--peso-negrito);
+  text-transform: uppercase;
+  color: var(--cor-titulo);
+  letter-spacing: 0.03em;
+  text-decoration-color: var(--cor-moldura);
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 768px) {
+  .rodape__grade {
+    grid-template-columns: 1.2fr 1.3fr 1fr;
+    align-items: start;
+  }
+
+  .rodape__nav ul {
+    flex-direction: column;
+  }
+}

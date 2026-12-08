@@ -1,0 +1,24 @@
+.moldura {
+  position: relative;
+  background: var(--cor-fundo);
+  border: var(--moldura-borda-externa) solid var(--cor-moldura);
+  border-radius: var(--raio-lg);
+  /* o conteúdo fica dentro da linha interna, com folga */
+  padding: calc(var(--moldura-recuo) + var(--esp-5)) calc(var(--moldura-recuo) + var(--esp-4));
+}
+
+.moldura::before {
+  content: '';
+  position: absolute;
+  inset: var(--moldura-recuo);
+  border: var(--moldura-borda-interna) solid var(--cor-moldura);
+  /* raio interno acompanha o externo menos o recuo, para as linhas ficarem paralelas */
+  border-radius: calc(var(--raio-lg) - var(--moldura-recuo));
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .moldura {
+    padding: calc(var(--moldura-recuo) + var(--esp-6)) calc(var(--moldura-recuo) + var(--esp-6));
+  }
+}
