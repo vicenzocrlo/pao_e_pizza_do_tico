@@ -56,9 +56,10 @@ const config = {
     // Linha que vai na mensagem do WhatsApp.
     mensagem: 'Pix ou dinheiro',
     pix: {
-      chave: '08480617802',
-      // TODO: se quiser, informe o nome de quem recebe (aparece abaixo da chave). Vazio = não mostra.
-      recebedor: '',
+      tipo: 'CPF', // aparece como "Chave Pix (CPF)"
+      chave: '08480617802', // só números: é o que vai para a área de transferência ao copiar
+      chaveExibicao: '084.806.178-02', // como aparece na tela
+      recebedor: 'Odair Cirilo', // nome de quem recebe; vazio = não mostra
     },
     // Itens por kg só têm valor depois da pesagem: o cliente paga quando o pedido for confirmado.
     quando: 'Pague depois que confirmarmos o pedido e o valor final pelo WhatsApp.',

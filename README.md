@@ -36,8 +36,8 @@ npm run preview  # serve a dist/ em http://localhost:4173
 O `id` de um item que já está no ar não deve mudar. Os clientes que já colocaram esse item na sacola o perderiam.
 
 Contato, endereço, Instagram e os avisos do topo de cada página ("Pizzas às sextas e sábados…") ficam em
-**`src/data/config.js`**. Também ficam lá o aviso de pagamento, a chave Pix (`pagamento.pix.chave`) e o nome de quem
-recebe (`pagamento.pix.recebedor`, que fica oculto enquanto estiver vazio).
+**`src/data/config.js`**. Também ficam lá o aviso de pagamento e os dados do Pix (`pagamento.pix`): tipo, chave (só números, é o que
+o botão "Copiar" copia), a chave formatada para exibir e o nome de quem recebe.
 
 ### Itens por kg
 

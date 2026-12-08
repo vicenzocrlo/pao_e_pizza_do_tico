@@ -14,7 +14,7 @@ function Linha({ esquerda, direita, destaque = false }) {
 }
 
 function ChavePix() {
-  const { chave, recebedor } = config.pagamento.pix
+  const { tipo, chave, chaveExibicao, recebedor } = config.pagamento.pix
   const [copiado, setCopiado] = useState(false)
   const refChave = useRef(null)
   const refTimer = useRef(null)
@@ -38,17 +38,17 @@ function ChavePix() {
 
   return (
     <div className="resumo__pix">
-      <p className="resumo__pix-rotulo">Chave Pix</p>
+      <p className="resumo__pix-rotulo">Chave Pix{tipo ? ` (${tipo})` : ''}</p>
       <div className="resumo__pix-linha">
         <code ref={refChave} className="resumo__pix-chave">
-          {chave}
+          {chaveExibicao || chave}
         </code>
         <button type="button" className="resumo__copiar" onClick={copiar}>
           {copiado ? 'Copiada!' : 'Copiar'}
           <span className="sr-only"> chave Pix</span>
         </button>
       </div>
-      {recebedor && <p className="resumo__pix-recebedor">{recebedor}</p>}
+      {recebedor && <p className="resumo__pix-recebedor">Em nome de {recebedor}</p>}
       <p className="sr-only" aria-live="polite">
         {copiado ? 'Chave Pix copiada' : ''}
       </p>
