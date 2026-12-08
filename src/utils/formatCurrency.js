@@ -9,7 +9,7 @@ const brlSemCentavos = new Intl.NumberFormat('pt-BR', {
 
 // O Intl separa "R$" do número com espaço inseparável; trocamos por espaço comum
 // para a mensagem do WhatsApp e cópias de texto ficarem limpas.
-const limpar = (texto) => texto.replace(/[  ]/g, ' ')
+const limpar = (texto) => texto.replace(/[\u00a0\u202f]/g, ' ')
 
 /** R$ 67,00 — usado em subtotais, total e mensagem do WhatsApp. */
 export function formatCurrency(valor) {

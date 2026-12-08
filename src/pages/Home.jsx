@@ -12,9 +12,7 @@ import './Home.css'
 export default function Home() {
   return (
     <div className="home container">
-      <Seo
-        descricao="Delivery artesanal e caseiro: pães de fermentação natural, focaccias, tortanos e pizzas tipo napolitana. Monte seu pedido e envie pelo WhatsApp. Entrega grátis."
-      />
+      <Seo descricao={config.descricaoPadrao} />
 
       {/* ---------- Hero ---------- */}
       <Frame as="section" className="hero" aria-labelledby="hero-titulo">

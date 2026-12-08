@@ -6,6 +6,10 @@
 const config = {
   nome: 'Pão e Pizza do Tico',
 
+  // Descrição usada quando a página não define a sua (ex.: página não encontrada).
+  descricaoPadrao:
+    'Delivery artesanal e caseiro: pães de fermentação natural, focaccias, tortanos e pizzas tipo napolitana. Monte seu pedido e envie pelo WhatsApp. Entrega grátis.',
+
   // TODO: logo provisório (recortado do cardápio, 205×205 px). Quando chegar o arquivo original,
   // coloque-o em public/images/marca/ e troque só este caminho (e o public/favicon.png).
   logo: {

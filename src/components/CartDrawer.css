@@ -290,3 +290,17 @@
   color: var(--cor-titulo);
   text-decoration: none;
 }
+
+.sacola__limpar {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: var(--esp-2);
+  border: 0;
+  background: transparent;
+  color: var(--cor-titulo);
+  font-weight: var(--peso-medio);
+  font-size: var(--texto-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

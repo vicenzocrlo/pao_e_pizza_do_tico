@@ -74,11 +74,13 @@ function ControleVariante({ item, secao, unidade, variante }) {
 
 export default function MenuItem({ item, secao, unidade }) {
   const variantes = listarVariantes(secao, item)
+  // seção sem título (Pizzas, Focaccias, Tortanos): o item vem logo depois do h1, então é h2
+  const Titulo = secao.titulo ? 'h3' : 'h2'
   return (
     <li className="item">
       <div className="item__corpo">
         <div className="item__linha">
-          <h3 className="item__nome">{item.nome}</h3>
+          <Titulo className="item__nome">{item.nome}</Titulo>
           <span className="item__leader" aria-hidden="true" />
           <p className="item__preco">
             {formatPreco(item.preco)}

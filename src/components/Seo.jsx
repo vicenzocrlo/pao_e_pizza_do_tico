@@ -20,10 +20,9 @@ export default function Seo({ titulo, descricao }) {
     const tituloCompleto = titulo ? `${titulo} | ${config.nome}` : `${config.nome} — pães de fermentação natural e pizzas napolitanas`
     document.title = tituloCompleto
     definirMeta('property', 'og:title', tituloCompleto)
-    if (descricao) {
-      definirMeta('name', 'description', descricao)
-      definirMeta('property', 'og:description', descricao)
-    }
+    const descricaoFinal = descricao ?? config.descricaoPadrao
+    definirMeta('name', 'description', descricaoFinal)
+    definirMeta('property', 'og:description', descricaoFinal)
   }, [titulo, descricao])
   return null
 }

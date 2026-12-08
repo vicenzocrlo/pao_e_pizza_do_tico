@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import config from '../data/config.js'
 import { categoriaPorSlug, ordemNavegacao } from '../data/cardapio.js'
@@ -49,7 +49,8 @@ function Linha({ linha }) {
 }
 
 export default function CartDrawer() {
-  const { linhas, cliente, atualizarCliente, aberta, fechar } = useCart()
+  const { linhas, cliente, atualizarCliente, aberta, fechar, limpar } = useCart()
+  const [enviou, setEnviou] = useState(false)
   const refPainel = useRef(null)
   const refFechar = useRef(null)
   const refOrigem = useRef(null)
@@ -216,11 +217,24 @@ export default function CartDrawer() {
                 href={buildWhatsAppLink(linhas, cliente)}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => setEnviou(true)}
               >
                 <Icone nome="whatsapp" tamanho={24} />
                 Enviar pedido pelo WhatsApp
                 <span className="sr-only"> (abre em nova aba)</span>
               </a>
+              {enviou && (
+                <button
+                  type="button"
+                  className="sacola__limpar"
+                  onClick={() => {
+                    limpar()
+                    setEnviou(false)
+                  }}
+                >
+                  Já enviei — esvaziar a sacola
+                </button>
+              )}
             </footer>
           </>
         )}

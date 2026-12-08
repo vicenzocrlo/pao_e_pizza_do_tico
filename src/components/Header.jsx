@@ -52,7 +52,7 @@ export default function Header() {
           <ul>
             {links.map((l) => (
               <li key={l.rota}>
-                <NavLink to={l.rota} end className="cabecalho__link">
+                <NavLink to={l.rota} end className="cabecalho__link" onClick={() => setMenuAberto(false)}>
                   {l.rotulo}
                 </NavLink>
               </li>
