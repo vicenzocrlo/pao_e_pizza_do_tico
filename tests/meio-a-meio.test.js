@@ -6,7 +6,7 @@ import { buildWhatsAppMessage } from '../src/utils/buildWhatsAppMessage.js'
 test('meio a meio: valor é o da metade mais cara (atum + margherita = atum)', () => {
   const linha = criarLinhaMeia(['pizza-atum', 'pizza-margherita'])
   assert.equal(linha.preco, 95)
-  assert.equal(linha.rotulo, 'Meio a meio: Margherita / Atum')
+  assert.equal(linha.rotulo, 'Margherita / Atum')
   assert.equal(linha.unidade, 'un')
 })
 

@@ -75,11 +75,6 @@
   font-size: var(--texto-lg);
 }
 
-.meia__explica {
-  font-size: var(--texto-sm);
-  color: var(--cor-texto-suave);
-}
-
 .meia__adicionar {
   display: inline-flex;
   align-items: center;

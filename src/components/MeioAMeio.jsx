@@ -2,7 +2,7 @@ import { useState } from 'react'
 import config from '../data/config.js'
 import { useCart } from '../context/CartContext.jsx'
 import { criarLinhaMeia } from '../context/sacola.js'
-import { formatCurrency, formatPreco } from '../utils/formatCurrency.js'
+import { formatCurrency } from '../utils/formatCurrency.js'
 import Icone from './Icone.jsx'
 import './MeioAMeio.css'
 
@@ -17,7 +17,6 @@ export default function MeioAMeio({ categoria }) {
   const sabor2 = sabores.find((s) => s.id === metade2)
   const linha = sabor1 && sabor2 ? criarLinhaMeia([metade1, metade2]) : null
   const naSacola = linha ? quantidadeDe(linha.chave) : 0
-  const maisCara = linha ? (sabor1.preco >= sabor2.preco ? sabor1 : sabor2) : null
 
   // cada seletor esconde o sabor já escolhido no outro: não dá para montar "Atum / Atum"
   const opcoes = (outro) =>
@@ -25,7 +24,7 @@ export default function MeioAMeio({ categoria }) {
       .filter((s) => s.id !== outro)
       .map((s) => (
         <option key={s.id} value={s.id}>
-          {s.nome} — {formatPreco(s.preco)}
+          {s.nome}
         </option>
       ))
 
@@ -59,9 +58,6 @@ export default function MeioAMeio({ categoria }) {
           {linha ? (
             <>
               Valor: <strong>{formatCurrency(linha.preco)}</strong>
-              <span className="meia__explica">
-                {sabor1.preco === sabor2.preco ? ' (as duas metades têm o mesmo valor)' : ` (preço da metade ${maisCara.nome})`}
-              </span>
             </>
           ) : (
             'Escolha os dois sabores para ver o valor.'

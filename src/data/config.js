@@ -51,7 +51,7 @@ const config = {
   // Pizza meio a meio (só nas categorias com `meioAMeio: true` no cardapio.js).
   meioAMeio: {
     titulo: 'Meio a meio',
-    regra: 'Escolha dois sabores. O valor é o da metade mais cara.',
+    regra: 'Escolha dois sabores e monte sua pizza da sua maneira.',
     chamada: 'Também fazemos meio a meio',
   },
 

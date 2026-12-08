@@ -86,7 +86,7 @@ export function criarLinhaMeia(metades, quantidade = 1) {
     metades: [m1.item.id, m2.item.id],
     formato: null,
     variacao: null,
-    rotulo: `Meio a meio: ${m1.item.nome} / ${m2.item.nome}`,
+    rotulo: `${m1.item.nome} / ${m2.item.nome}`, // na mensagem do WhatsApp ganha o prefixo "Meio a meio:"
     preco: Math.max(m1.item.preco, m2.item.preco),
     unidade: m1.categoria.unidade,
     quantidade,

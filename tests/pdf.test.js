@@ -27,7 +27,7 @@ test('pdf: traz itens, meio a meio, pesagem, pagamento e dados do cliente', () =
   const pdf = comoTexto(
     gerarPdfResumo({ linhas, cliente: { nome: 'Ana', endereco: 'Rua das Flores, 10', observacoes: '' }, geradoEm: 'x' }),
   )
-  for (const trecho of ['1x Margherita', 'Meio a meio: Margherita / Atum', 'R$ 95,00', '2x Fil' + String.fromCharCode(0xe3) + 'o Branco', 'R$ 31/kg', 'na pesagem', 'TOTAL DAS PIZZAS', 'R$ 162,00', 'Nome: Ana', 'Rua das Flores, 10', 'PIX OU DINHEIRO']) {
+  for (const trecho of ['1x Margherita', '1x Margherita / Atum', 'R$ 95,00', '2x Fil' + String.fromCharCode(0xe3) + 'o Branco', 'R$ 31/kg', 'na pesagem', 'TOTAL DAS PIZZAS', 'R$ 162,00', 'Nome: Ana', 'Rua das Flores, 10', 'PIX OU DINHEIRO']) {
     assert.ok(pdf.includes(trecho), trecho)
   }
   assert.ok(!pdf.includes('Observa'), 'observação vazia não aparece')

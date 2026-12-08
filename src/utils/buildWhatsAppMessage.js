@@ -39,7 +39,8 @@ export function buildWhatsAppMessage(itens, cliente = {}) {
   if (pizzas.length) {
     linhas.push('', 'Pizzas')
     pizzas.forEach((i) => {
-      linhas.push(`* ${formatQuantidade(i.quantidade)} ${i.rotulo} — ${formatCurrency(subtotal(i))}`)
+      const nome = i.metades ? `Meio a meio: ${i.rotulo}` : i.rotulo // deixa claro para quem recebe
+      linhas.push(`* ${formatQuantidade(i.quantidade)} ${nome} — ${formatCurrency(subtotal(i))}`)
     })
   }
 
